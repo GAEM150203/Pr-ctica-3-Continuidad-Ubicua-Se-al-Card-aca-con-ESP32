@@ -1,0 +1,9 @@
+void setup() {
+pinMode(9, OUTPUT); // Configurar el pin 9PWM como salida
+}
+void loop() {
+int valorAnalogico = analogRead(A0); // Leer el valor analógico del potenciómetro a 10 bits (0 - 1023)
+int valorPWM = map(valorAnalogico, 0, 1023, 0, 255); // Convertir el valor a rango PWM (0 - 255) con un mapeo
+analogWrite(9, valorPWM); // Escribir el valor PWM en el pin de salida
+delay(10);
+}
